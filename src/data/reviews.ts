@@ -71,6 +71,14 @@ export const googleReviews: GoogleReview[] = [
     text: "Excellent service🥰❤️Thank you …",
     verified: true,
   },
+  {
+    id: "review-neelesh-tv",
+    authorName: "Neelesh Tv",
+    rating: 5,
+    relativeTime: "2 months ago",
+    text: "Super dream travels — Excellent",
+    verified: true,
+  },
 ];
 
 export function getVerifiedReviews(): GoogleReview[] {
