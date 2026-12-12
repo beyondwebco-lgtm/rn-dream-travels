@@ -45,7 +45,7 @@ export const founderData = {
 
   highlights: [
     { label: "Years in Business", value: "8+" },
-    { label: "Vehicle Options", value: "11" },
+    { label: "Vehicle Options", value: "12" },
     { label: "All India Travel Services", value: "All India" },
     { label: "Udyam Registered Enterprise", value: "Since 2018" },
   ],
@@ -65,7 +65,7 @@ export const founderData = {
     },
     {
       year: "Fleet",
-      title: "11 Passenger Vehicle Models",
+      title: "12 Passenger Vehicle Models",
       description:
         "Curated a diverse range spanning 4+1 sedans, 6+1 & 7+1 SUVs, 12+1 & 16+1 Tempo Travellers, SML Ultra Luxury Mini Buses, and 40/50-seater coaches.",
     },

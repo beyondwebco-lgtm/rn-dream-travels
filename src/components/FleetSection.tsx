@@ -81,7 +81,7 @@ export function FleetSection({ vehicles }: FleetSectionProps) {
               id="fleet-heading"
               className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-[#081426] sm:text-4xl"
             >
-              11 Vehicles for Every Journey Size
+              12 Vehicles for Every Journey Size
             </h2>
             <p className="mt-2 text-sm text-slate-600">
               Choose from Sedans, SUVs, Tempo Travellers, SML Ultra Luxury Mini

@@ -87,7 +87,7 @@ export const businessConfig = {
       { label: "Established in 2018", value: "2018", suffix: "" },
       { label: "Years of Experience", value: "8+", suffix: "Years" },
       { label: "Udyam Registered Enterprise", value: "Micro", suffix: "Enterprise" },
-      { label: "Vehicle Options", value: "11", suffix: "Models" },
+      { label: "Vehicle Options", value: "12", suffix: "Models" },
       { label: "Travel Coverage", value: "India", suffix: "BLR & Outstation" },
     ],
     image: {
@@ -124,7 +124,7 @@ export const businessConfig = {
       id: "wide-range-vehicles",
       title: "Wide Range of Vehicles",
       description:
-        "11 passenger vehicle options spanning Swift Dzire and Toyota Etios sedans, Innova and Innova Crysta SUVs, Tempo Travellers, SML luxury mini buses, and 40/50-seater coaches.",
+        "12 passenger vehicle options spanning Swift Dzire and Toyota Etios sedans, Maruti Suzuki Ertiga, Innova and Innova Crysta SUVs, Tempo Travellers, SML luxury mini buses, and 40/50-seater coaches.",
       icon: "car",
     },
     {
@@ -162,7 +162,7 @@ export const businessConfig = {
       step: "Step 1",
       title: "Select Your Vehicle",
       description:
-        "Choose from 11 vehicle options—from 4+1 sedans and 7+1 SUVs to Tempo Travellers and 50-seater coaches.",
+        "Choose from 12 vehicle options—from 4+1 sedans and 7+1 SUVs to Tempo Travellers and 50-seater coaches.",
     },
     {
       step: "Step 2",

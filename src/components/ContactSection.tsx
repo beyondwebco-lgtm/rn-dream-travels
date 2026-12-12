@@ -190,7 +190,7 @@ export function ContactSection() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="h-2 w-2 rounded-full bg-[#D4AF37]" />
-                    <span>11 Passenger Vehicle Models (4+1 up to 50-Seater)</span>
+                    <span>12 Passenger Vehicle Models (4+1 up to 50-Seater)</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="h-2 w-2 rounded-full bg-[#D4AF37]" />

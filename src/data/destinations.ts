@@ -64,6 +64,7 @@ export const VEHICLE_RECOMMENDATION_GROUPS: VehicleRecommendationGroup[] = [
     title: "Family & Small Group Trips",
     subtitle: "Spacious 6+1 and 7+1 SUVs suited for highway comfort",
     vehicleIds: [
+      "maruti-suzuki-ertiga",
       "toyota-innova",
       "toyota-innova-crysta-6",
       "toyota-innova-crysta-7",
@@ -238,7 +239,7 @@ export const destinationCategories: DestinationItem[] = [
       "Discover beautiful hill stations, tea gardens, scenic mountain roads and pleasant weather.",
     overviewParagraphs: [
       "Nestled in the Nilgiri Hills of Tamil Nadu, Ooty welcomes travellers with cool mountain air, emerald tea gardens, botanical spaces, and scenic ghat roads.",
-      "R N Dream Travels supports interstate outstation enquiries from Bengaluru to Ooty for families, vacationers, and group tours across all 11 vehicle options.",
+      "R N Dream Travels supports interstate outstation enquiries from Bengaluru to Ooty for families, vacationers, and group tours across all 12 vehicle options.",
     ],
     attractionsLabel: "Popular attractions",
     attractions: [

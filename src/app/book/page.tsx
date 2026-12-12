@@ -17,7 +17,7 @@ export default function BookPage() {
       <PageHeader
         eyebrow="Booking Enquiry"
         title="Book Your Ride Enquiry"
-        description={`Share your pickup, drop, date, trip type, and preferred vehicle from our 11 options to request availability from ${businessConfig.name}.`}
+        description={`Share your pickup, drop, date, trip type, and preferred vehicle from our 12 options to request availability from ${businessConfig.name}.`}
         currentPage="Book Now"
       />
       <div className="bg-[#F5F7FA] pt-16">

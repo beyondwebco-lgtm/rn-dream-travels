@@ -55,6 +55,16 @@ export const fleetVehicles: FleetVehicle[] = [
     isActualCompanyPhoto: false,
   },
   {
+    id: "maruti-suzuki-ertiga",
+    name: "Maruti Suzuki Ertiga",
+    category: "SUVs",
+    seatingCapacity: "6+1",
+    shortDescription: "Suitable for comfortable family trips, airport transfers and local travel.",
+    imageSrc: "/images/fleet/maruti-ertiga.webp",
+    imageAlt: "Maruti Suzuki Ertiga 6+1 MPV in clean studio view",
+    isActualCompanyPhoto: false,
+  },
+  {
     id: "toyota-innova",
     name: "Toyota Innova",
     category: "SUVs",
