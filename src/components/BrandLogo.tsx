@@ -16,34 +16,20 @@ export function BrandLogo({ variant = "light", href = "/" }: BrandLogoProps) {
       aria-label={`${businessConfig.name} — Home`}
     >
       <span
-        className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-[1.03] ${
+        className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-[1.04] ${
           isLightText
-            ? "border-[#D4AF37]/40 bg-[#0F213D] text-[#D4AF37]"
-            : "border-[#081426]/15 bg-[#081426] text-[#D4AF37]"
+            ? "ring-2 ring-[#D4AF37]/60"
+            : "ring-1 ring-[#081426]/20"
         }`}
-        aria-hidden="true"
       >
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          className="h-6 w-6"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M6 25.5C10.5 18 16.5 13 28.5 10.5"
-            stroke="#D4AF37"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M9.5 27C15 21.5 20.5 18 29.5 16.5"
-            stroke="#FFFFFF"
-            strokeOpacity="0.85"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <circle cx="27.5" cy="10.5" r="2.2" fill="#D4AF37" />
-        </svg>
+        <img
+          src="/images/logo.webp"
+          alt={`${businessConfig.name} official logo`}
+          width={44}
+          height={44}
+          decoding="async"
+          className="h-full w-full rounded-full object-contain"
+        />
       </span>
       <span className="flex flex-col leading-tight">
         <span

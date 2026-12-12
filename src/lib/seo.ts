@@ -101,6 +101,7 @@ export function getLocalBusinessJsonLd(): Record<string, unknown> {
     url: businessConfig.siteUrl,
     foundingDate: "2018-01-01",
     areaServed: businessConfig.serviceAreas.confirmedAreas,
+    logo: new URL("/images/logo.webp", businessConfig.siteUrl).toString(),
     image: new URL(
       businessConfig.hero.slides[0].src,
       businessConfig.siteUrl
