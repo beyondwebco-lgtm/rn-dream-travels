@@ -207,9 +207,20 @@ export function Footer() {
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]"
                     aria-hidden="true"
                   />
-                  <span className="leading-relaxed">
-                    {businessConfig.contact.address.fullText}
-                  </span>
+                  {status.hasMapsDirections ? (
+                    <a
+                      href={businessConfig.contact.googleMaps.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="leading-relaxed hover:text-[#D4AF37]"
+                    >
+                      {businessConfig.contact.address.fullText}
+                    </a>
+                  ) : (
+                    <span className="leading-relaxed">
+                      {businessConfig.contact.address.fullText}
+                    </span>
+                  )}
                 </p>
               )}
             </div>

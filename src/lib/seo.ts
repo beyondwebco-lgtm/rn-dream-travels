@@ -127,6 +127,10 @@ export function getLocalBusinessJsonLd(): Record<string, unknown> {
     };
   }
 
+  if (status.hasMapsDirections) {
+    schema.hasMap = businessConfig.contact.googleMaps.directionsUrl;
+  }
+
   if (
     businessConfig.contact.googleBusinessProfile.verified &&
     businessConfig.contact.googleBusinessProfile.rating !== null &&

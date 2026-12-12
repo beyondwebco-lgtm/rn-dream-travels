@@ -155,18 +155,40 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column: Verified Map Embed OR Quick Enquiry Panel */}
+          {/* Right Column: Verified Map Embed with Exact Pin Bar */}
           <div className="lg:col-span-6">
             {status.hasMapsEmbed ? (
-              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-[#F5F7FA] shadow-lg">
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
                 <iframe
                   title={`${businessConfig.name} Location Map`}
                   src={businessConfig.contact.googleMaps.embedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-[420px] w-full border-0"
+                  className="h-[380px] w-full border-0 sm:h-[420px]"
                   allowFullScreen
                 />
+                {status.hasMapsDirections && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-[#F5F7FA] px-5 py-4">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Verified Location Pin
+                      </p>
+                      <p className="text-xs font-medium text-[#081426]">
+                        {businessConfig.contact.address.locality},{" "}
+                        {businessConfig.contact.address.city}
+                      </p>
+                    </div>
+                    <a
+                      href={businessConfig.contact.googleMaps.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#081426] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2563EB]"
+                    >
+                      <Navigation className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+                      <span>Open in Google Maps</span>
+                    </a>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-[#081426] via-[#0F213D] to-[#081426] p-8 text-white shadow-xl sm:p-10">

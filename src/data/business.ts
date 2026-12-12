@@ -220,10 +220,10 @@ export const businessConfig = {
     },
     googleMaps: {
       directionsVerified: true,
-      directionsUrl:
-        "https://www.google.com/maps/search/?api=1&query=No.+47+Muthurayaswamy+Doddi+Jigani+Anekal+Taluk+Bengaluru+Karnataka+560105",
-      embedVerified: false,
-      embedUrl: "",
+      directionsUrl: "https://maps.app.goo.gl/5KEBQArR7tFYfhRs9?g_st=aw",
+      embedVerified: true,
+      embedUrl:
+        "https://maps.google.com/maps?q=R+N+Dream+Travels,+No.+47,+Muthurayaswamy+Doddi,+Jigani,+Anekal+Taluk,+Bengaluru,+Karnataka+560105&t=&z=15&ie=UTF8&iwloc=&output=embed",
       latitude: null as number | null,
       longitude: null as number | null,
     },
