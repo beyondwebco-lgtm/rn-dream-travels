@@ -4,13 +4,15 @@ export interface GoogleReview {
   rating: number;
   relativeTime: string;
   text: string;
-  /** Set to true only for genuine reviews retrieved from the official Google Business Profile */
+  /** Set to true only for genuine reviews copied from https://g.page/r/CU99Nlo8iAVREAE/review */
   verified: boolean;
 }
 
 /**
- * Genuine customer reviews from Google Business Profile.
- * Never add fabricated or unverified reviews.
+ * Genuine customer reviews from the verified R N Dream Travels Google Business Profile
+ * (https://g.page/r/CU99Nlo8iAVREAE/review).
+ * Static websites cannot scrape Google Maps review modals directly without a Google Places API key,
+ * so authentic reviews are managed here without fabricating ratings or review text.
  */
 export const googleReviews: GoogleReview[] = [];
 

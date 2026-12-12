@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, MessageSquarePlus, Star } from "lucide-react";
+import { ExternalLink, MessageSquarePlus, ShieldCheck, Star } from "lucide-react";
 import { businessConfig } from "@/data/business";
 import { getVerifiedReviews, type GoogleReview } from "@/data/reviews";
 
@@ -66,7 +66,7 @@ export function ReviewsSection({ reviews }: ReviewsSectionProps) {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
-              Customer Feedback
+              Google Business Profile
             </p>
             <h2
               id="reviews-heading"
@@ -96,7 +96,7 @@ export function ReviewsSection({ reviews }: ReviewsSectionProps) {
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#081426] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2563EB]"
                 >
                   <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
-                  <span>Write a Review</span>
+                  <span>Post a Review</span>
                 </a>
               )}
             </div>
@@ -104,7 +104,7 @@ export function ReviewsSection({ reviews }: ReviewsSectionProps) {
         </div>
       </div>
 
-      {verifiedReviews.length > 0 && (
+      {verifiedReviews.length > 0 ? (
         <div className="marquee-wrapper mt-10 w-full overflow-hidden py-2">
           <div className="animate-marquee gap-6 px-4">
             {verifiedReviews.map((review) => (
@@ -115,6 +115,48 @@ export function ReviewsSection({ reviews }: ReviewsSectionProps) {
                 <ReviewCard review={review} />
               </div>
             ))}
+          </div>
+        </div>
+      ) : (
+        <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#F5F7FA] px-3.5 py-1 text-xs font-semibold text-[#2563EB]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+                <span>Verified Google Business Profile</span>
+              </div>
+              <h3 className="mt-3 font-heading text-xl font-bold text-[#081426] sm:text-2xl">
+                {businessConfig.name} would love your feedback.
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Read authentic customer experiences directly on our Google
+                Business Profile or post a review about your recent journey with
+                us.
+              </p>
+            </div>
+
+            {hasGbpLink && (
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <a
+                  href={gbp.writeReviewUrl || gbp.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1D4ED8]"
+                >
+                  <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
+                  <span>Post a Review on Google</span>
+                </a>
+                <a
+                  href={gbp.reviewsUrl || gbp.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#081426] transition hover:border-[#2563EB] hover:text-[#2563EB]"
+                >
+                  <span>Open Google Profile</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
         </div>
       )}
