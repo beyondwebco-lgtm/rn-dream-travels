@@ -4,17 +4,26 @@ export interface GoogleReview {
   rating: number;
   relativeTime: string;
   text: string;
-  /** Set to true only for genuine reviews copied from https://g.page/r/CU99Nlo8iAVREAE/review */
+  sourceUrl?: string;
+  /** Set to true only for genuine reviews from the verified Google Business Profile */
   verified: boolean;
 }
 
 /**
  * Genuine customer reviews from the verified R N Dream Travels Google Business Profile
  * (https://g.page/r/CU99Nlo8iAVREAE/review).
- * Static websites cannot scrape Google Maps review modals directly without a Google Places API key,
- * so authentic reviews are managed here without fabricating ratings or review text.
  */
-export const googleReviews: GoogleReview[] = [];
+export const googleReviews: GoogleReview[] = [
+  {
+    id: "review-prajwal-mestha",
+    authorName: "Prajwal Mestha",
+    rating: 5,
+    relativeTime: "Verified Google Review",
+    text: "Nice bus smooth drive... On time reach",
+    sourceUrl: "https://maps.app.goo.gl/hUZKZVLTe5GHocSt9",
+    verified: true,
+  },
+];
 
 export function getVerifiedReviews(): GoogleReview[] {
   return googleReviews.filter((review) => review.verified);
