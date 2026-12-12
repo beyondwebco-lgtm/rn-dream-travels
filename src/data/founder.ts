@@ -12,10 +12,9 @@ export const founderData = {
 
   portrait: {
     /**
-     * Save the client's original WebP photograph to public/images/founder/ramu-n.webp
-     * and set photoAvailable: true. Do not use an AI-generated portrait.
+     * Original WebP photograph of founder RAMU N.
      */
-    photoAvailable: false,
+    photoAvailable: true,
     src: "/images/founder/ramu-n.webp",
     alt: "RAMU N — Founder & Proprietor of R N Dream Travels",
     width: 800,
