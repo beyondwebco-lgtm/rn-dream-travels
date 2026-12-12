@@ -51,7 +51,7 @@ export const fleetVehicles: FleetVehicle[] = [
     seatingCapacity: "4+1",
     shortDescription: "Suitable for individual and small-family travel.",
     imageSrc: "/images/fleet/toyota-etios.webp",
-    imageAlt: "Toyota Etios 4+1 sedan pickup view",
+    imageAlt: "Toyota Etios Sedan 4+1 in clean studio view",
     isActualCompanyPhoto: false,
   },
   {
