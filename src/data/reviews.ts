@@ -55,6 +55,14 @@ export const googleReviews: GoogleReview[] = [
     text: "Nice experience in RN dream travel ,,, driving and bus very comfortable to travel",
     verified: true,
   },
+  {
+    id: "review-chethan-prince",
+    authorName: "chethan Prince",
+    rating: 5,
+    relativeTime: "2 weeks ago",
+    text: "Very good and .. Smooth driving",
+    verified: true,
+  },
 ];
 
 export function getVerifiedReviews(): GoogleReview[] {
