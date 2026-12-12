@@ -39,6 +39,14 @@ export const googleReviews: GoogleReview[] = [
     text: "Super maintained bus party lighting & speakers next level",
     verified: true,
   },
+  {
+    id: "review-manju-manju-bai",
+    authorName: "manju manju bai",
+    rating: 5,
+    relativeTime: "2 weeks ago",
+    text: "It's good and smooth driving",
+    verified: true,
+  },
 ];
 
 export function getVerifiedReviews(): GoogleReview[] {
