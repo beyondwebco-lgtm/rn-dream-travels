@@ -23,6 +23,14 @@ export const googleReviews: GoogleReview[] = [
     sourceUrl: "https://maps.app.goo.gl/hUZKZVLTe5GHocSt9",
     verified: true,
   },
+  {
+    id: "review-shiva-nive",
+    authorName: "Shiva Nive",
+    rating: 5,
+    relativeTime: "Verified Google Review",
+    text: "A great experience and a safe journey with RN Dreams Travels.",
+    verified: true,
+  },
 ];
 
 export function getVerifiedReviews(): GoogleReview[] {
