@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   GALLERY_CATEGORIES,
   getVerifiedGalleryItems,
@@ -85,10 +85,6 @@ export function GallerySection({ items }: GallerySectionProps) {
             >
               Our Fleet Gallery
             </h2>
-            <p className="mt-2 text-xs text-slate-600">
-              Actual photographs of our sedans, MPVs, Tempo Travellers, luxury
-              buses, and coach interiors. Click any photo to view full size.
-            </p>
           </div>
 
           {categories.length > 1 && (
@@ -134,40 +130,25 @@ export function GallerySection({ items }: GallerySectionProps) {
           )}
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Edge-to-edge plain images in responsive masonry columns (no black bars, no labels) */}
+        <div className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
           {filteredItems.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setLightboxIndex(idx)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/60 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+              aria-label={`View ${item.title}`}
+              className="group block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm transition-all duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#081426]">
-                <img
-                  src={item.imageSrc}
-                  alt={item.imageAlt}
-                  width={item.width}
-                  height={item.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-[#081426]/85 px-2.5 py-1 text-[10px] font-semibold text-[#D4AF37] backdrop-blur-sm">
-                  {item.photoType}
-                </span>
-                <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#081426]/75 text-white backdrop-blur-sm">
-                  <ZoomIn className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </div>
-
-              <div className="p-4">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
-                  {item.category}
-                </span>
-                <p className="mt-0.5 font-heading text-sm font-bold text-[#081426]">
-                  {item.title}
-                </p>
-              </div>
+              <img
+                src={item.imageSrc}
+                alt={item.imageAlt}
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
+              />
             </button>
           ))}
         </div>
@@ -192,7 +173,7 @@ export function GallerySection({ items }: GallerySectionProps) {
               exit={{ scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#0F213D] shadow-2xl"
+              className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl bg-[#081426] shadow-2xl"
             >
               <button
                 type="button"
@@ -203,11 +184,11 @@ export function GallerySection({ items }: GallerySectionProps) {
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
 
-              <div className="relative flex max-h-[75vh] items-center justify-center bg-[#081426]">
+              <div className="relative flex max-h-[85vh] items-center justify-center">
                 <img
                   src={activeItem.imageSrc}
                   alt={activeItem.imageAlt}
-                  className="max-h-[75vh] w-auto object-contain"
+                  className="max-h-[85vh] w-auto object-contain"
                 />
 
                 {filteredItems.length > 1 && (
@@ -240,20 +221,6 @@ export function GallerySection({ items }: GallerySectionProps) {
                     </button>
                   </>
                 )}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-white">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
-                    {activeItem.category} &bull; {activeItem.photoType}
-                  </p>
-                  <p className="font-heading text-base font-bold">
-                    {activeItem.title}
-                  </p>
-                </div>
-                <span className="text-xs text-slate-300">
-                  {(lightboxIndex ?? 0) + 1} / {filteredItems.length}
-                </span>
               </div>
             </motion.div>
           </motion.div>
