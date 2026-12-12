@@ -63,6 +63,14 @@ export const googleReviews: GoogleReview[] = [
     text: "Very good and .. Smooth driving",
     verified: true,
   },
+  {
+    id: "review-sinchana-us",
+    authorName: "Sinchana U S",
+    rating: 5,
+    relativeTime: "2 months ago",
+    text: "Excellent service🥰❤️Thank you …",
+    verified: true,
+  },
 ];
 
 export function getVerifiedReviews(): GoogleReview[] {
