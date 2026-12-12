@@ -77,6 +77,7 @@ export function getPublishedPageRoutes(): string[] {
   return [
     "/",
     "/about/",
+    "/founder/",
     "/services/",
     "/services/outstation-travel/",
     "/services/all-india-travel/",

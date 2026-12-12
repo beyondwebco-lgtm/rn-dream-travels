@@ -192,9 +192,9 @@ export const businessConfig = {
     },
     whatsapp: {
       /**
-       * Confirm that +91 9632412045 is WhatsApp-enabled before changing verified to true.
+       * Confirmed: +91 9632412045 is WhatsApp-enabled.
        */
-      verified: false,
+      verified: true,
       display: "+91 9632412045",
       numberOnly: "919632412045",
     },

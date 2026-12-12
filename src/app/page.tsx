@@ -1,6 +1,7 @@
 import { HeroSection } from "@/components/HeroSection";
 import { QuickBookingForm } from "@/components/QuickBookingForm";
 import { AboutSection } from "@/components/AboutSection";
+import { FounderProfile } from "@/components/FounderProfile";
 import { ServicesSection } from "@/components/ServicesSection";
 import { DestinationsSection } from "@/components/DestinationsSection";
 import { OutstationSection } from "@/components/OutstationSection";
@@ -41,6 +42,7 @@ export default function HomePage() {
       <HeroSection />
       <QuickBookingForm />
       <AboutSection />
+      <FounderProfile />
       <ServicesSection />
       <DestinationsSection />
       <OutstationSection />
