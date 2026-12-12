@@ -93,6 +93,10 @@ export function getLocalBusinessJsonLd(): Record<string, unknown> {
   const status = getVerificationStatus();
   const verifiedServices = getVerifiedServices();
 
+  const confirmedLocalities = businessConfig.serviceAreas.nearbyLocationsToConfirm
+    .filter((loc) => loc.confirmed)
+    .map((loc) => `${loc.name}, Bengaluru`);
+
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
@@ -100,7 +104,10 @@ export function getLocalBusinessJsonLd(): Record<string, unknown> {
     description: businessConfig.hero.description,
     url: businessConfig.siteUrl,
     foundingDate: "2018-01-01",
-    areaServed: businessConfig.serviceAreas.confirmedAreas,
+    areaServed: [
+      ...businessConfig.serviceAreas.confirmedAreas,
+      ...confirmedLocalities,
+    ],
     logo: new URL("/images/logo.webp", businessConfig.siteUrl).toString(),
     image: new URL(
       businessConfig.hero.slides[0].src,
