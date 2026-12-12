@@ -31,6 +31,14 @@ export const googleReviews: GoogleReview[] = [
     text: "A great experience and a safe journey with RN Dreams Travels.",
     verified: true,
   },
+  {
+    id: "review-murali-p-gowda",
+    authorName: "MURALI.P gowda",
+    rating: 5,
+    relativeTime: "Verified Google Review",
+    text: "Super maintained bus party lighting & speakers next level",
+    verified: true,
+  },
 ];
 
 export function getVerifiedReviews(): GoogleReview[] {
