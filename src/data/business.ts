@@ -270,7 +270,14 @@ export const businessConfig = {
     ],
   },
 
-  socialLinks: [] as SocialLink[],
+  socialLinks: [
+    {
+      platform: "instagram",
+      label: "@rn_dream_travels",
+      url: "https://www.instagram.com/rn_dream_travels?utm_source=qr&cnvx=MXEyNXloczlyYmhmMg==",
+      verified: true,
+    },
+  ] as SocialLink[],
 
   legal: {
     lastUpdated: "2026-12-12",

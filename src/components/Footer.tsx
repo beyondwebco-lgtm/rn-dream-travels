@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ExternalLink, Instagram, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { businessConfig } from "@/data/business";
 import { destinationCategories } from "@/data/destinations";
@@ -34,17 +34,32 @@ export function Footer() {
               <span>Udyam: {businessConfig.udyamRegistrationNumber}</span>
             </div>
 
-            {status.hasGbpProfile && (
-              <div className="mt-4">
-                <a
-                  href={businessConfig.contact.googleBusinessProfile.profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-[#D4AF37] transition hover:bg-white/10"
-                >
-                  <span>Google Business Profile</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+            {(status.hasGbpProfile || status.verifiedSocialLinks.length > 0) && (
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {status.hasGbpProfile && (
+                  <a
+                    href={businessConfig.contact.googleBusinessProfile.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-[#D4AF37] transition hover:bg-white/10"
+                  >
+                    <span>Google Business Profile</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+
+                {status.verifiedSocialLinks.map((social) => (
+                  <a
+                    key={social.platform}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:border-[#D4AF37]/50 hover:bg-white/10"
+                  >
+                    <Instagram className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+                    <span>{social.label}</span>
+                  </a>
+                ))}
               </div>
             )}
           </div>
