@@ -190,6 +190,11 @@ export const businessConfig = {
       display: "+91 9632412045",
       e164: "+919632412045",
     },
+    secondaryPhone: {
+      verified: true,
+      display: "+91 8073796704",
+      e164: "+918073796704",
+    },
     whatsapp: {
       /**
        * Confirmed: +91 9632412045 is WhatsApp-enabled.
@@ -197,6 +202,14 @@ export const businessConfig = {
       verified: true,
       display: "+91 9632412045",
       numberOnly: "919632412045",
+    },
+    secondaryWhatsapp: {
+      /**
+       * Confirmed: +91 8073796704 is WhatsApp-enabled.
+       */
+      verified: true,
+      display: "+91 8073796704",
+      numberOnly: "918073796704",
     },
     email: {
       verified: false,

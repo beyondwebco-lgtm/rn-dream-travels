@@ -24,6 +24,7 @@ import {
 } from "@/data/destinations";
 import { TRIP_TYPES, fleetVehicles } from "@/data/fleet";
 import {
+  buildSecondaryWhatsAppEnquiryUrl,
   buildWhatsAppEnquiryUrl,
   formatWhatsAppEnquiryMessage,
   type BookingEnquiryPayload,
@@ -67,6 +68,9 @@ export function QuickBookingForm({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
+  const [secondaryWhatsappUrl, setSecondaryWhatsappUrl] = useState<
+    string | null
+  >(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -217,9 +221,11 @@ export function QuickBookingForm({
 
     const formatted = formatWhatsAppEnquiryMessage(form);
     const targetUrl = buildWhatsAppEnquiryUrl(form);
+    const secondaryTargetUrl = buildSecondaryWhatsAppEnquiryUrl(form);
 
     setSubmittedMessage(formatted);
     setWhatsappUrl(targetUrl);
+    setSecondaryWhatsappUrl(secondaryTargetUrl);
     setCopied(false);
 
     if (targetUrl) {
@@ -746,7 +752,24 @@ export function QuickBookingForm({
                           className="h-3.5 w-3.5"
                           aria-hidden="true"
                         />
-                        <span>Open WhatsApp</span>
+                        <span>WhatsApp {businessConfig.contact.whatsapp.display}</span>
+                      </a>
+                    )}
+
+                    {secondaryWhatsappUrl && (
+                      <a
+                        href={secondaryWhatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-800"
+                      >
+                        <MessageCircle
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          WhatsApp {businessConfig.contact.secondaryWhatsapp.display}
+                        </span>
                       </a>
                     )}
                   </div>

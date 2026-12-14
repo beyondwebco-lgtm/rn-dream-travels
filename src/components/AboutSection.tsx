@@ -124,14 +124,24 @@ export function AboutSection({ showLearnMore = true }: AboutSectionProps) {
                 />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Direct Enquiry Line
+                    Direct Enquiry Lines
                   </p>
-                  <a
-                    href={`tel:${businessConfig.contact.phone.e164}`}
-                    className="text-sm font-bold text-[#081426] hover:text-[#2563EB]"
-                  >
-                    {businessConfig.contact.phone.display}
-                  </a>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <a
+                      href={`tel:${businessConfig.contact.phone.e164}`}
+                      className="text-sm font-bold text-[#081426] hover:text-[#2563EB]"
+                    >
+                      {businessConfig.contact.phone.display}
+                    </a>
+                    {businessConfig.contact.secondaryPhone.verified && (
+                      <a
+                        href={`tel:${businessConfig.contact.secondaryPhone.e164}`}
+                        className="text-sm font-bold text-[#081426] hover:text-[#2563EB]"
+                      >
+                        {businessConfig.contact.secondaryPhone.display}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

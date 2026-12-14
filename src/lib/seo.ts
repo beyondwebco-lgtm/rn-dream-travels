@@ -117,6 +117,16 @@ export function getLocalBusinessJsonLd(): Record<string, unknown> {
 
   if (status.hasPhone) {
     schema.telephone = businessConfig.contact.phone.e164;
+    const phones: string[] = [businessConfig.contact.phone.e164];
+    if (status.hasSecondaryPhone) {
+      phones.push(businessConfig.contact.secondaryPhone.e164);
+    }
+    schema.contactPoint = phones.map((tel) => ({
+      "@type": "ContactPoint",
+      telephone: tel,
+      contactType: "customer service",
+      areaServed: "IN",
+    }));
   }
 
   if (status.hasEmail) {

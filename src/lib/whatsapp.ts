@@ -62,28 +62,54 @@ export function formatWhatsAppEnquiryMessage(
   return lines.join("\n");
 }
 
+function createWhatsAppUrl(
+  verified: boolean,
+  numberOnly: string,
+  text: string
+): string | null {
+  const cleaned = numberOnly.replace(/\D/g, "");
+  if (!verified || !cleaned) {
+    return null;
+  }
+  return `https://wa.me/${cleaned}?text=${encodeURIComponent(text)}`;
+}
+
 export function buildWhatsAppEnquiryUrl(
   payload: BookingEnquiryPayload
 ): string | null {
   const { verified, numberOnly } = businessConfig.contact.whatsapp;
-  const cleaned = numberOnly.replace(/\D/g, "");
-  if (!verified || !cleaned) {
-    return null;
-  }
+  return createWhatsAppUrl(
+    verified,
+    numberOnly,
+    formatWhatsAppEnquiryMessage(payload)
+  );
+}
 
-  const message = formatWhatsAppEnquiryMessage(payload);
-  return `https://wa.me/${cleaned}?text=${encodeURIComponent(message)}`;
+export function buildSecondaryWhatsAppEnquiryUrl(
+  payload: BookingEnquiryPayload
+): string | null {
+  const { verified, numberOnly } = businessConfig.contact.secondaryWhatsapp;
+  return createWhatsAppUrl(
+    verified,
+    numberOnly,
+    formatWhatsAppEnquiryMessage(payload)
+  );
 }
 
 export function buildDirectWhatsAppUrl(customText?: string): string | null {
   const { verified, numberOnly } = businessConfig.contact.whatsapp;
-  const cleaned = numberOnly.replace(/\D/g, "");
-  if (!verified || !cleaned) {
-    return null;
-  }
-
   const text =
     customText?.trim() ||
     `Hello ${businessConfig.name}, I would like to enquire about a vehicle booking.`;
-  return `https://wa.me/${cleaned}?text=${encodeURIComponent(text)}`;
+  return createWhatsAppUrl(verified, numberOnly, text);
+}
+
+export function buildSecondaryDirectWhatsAppUrl(
+  customText?: string
+): string | null {
+  const { verified, numberOnly } = businessConfig.contact.secondaryWhatsapp;
+  const text =
+    customText?.trim() ||
+    `Hello ${businessConfig.name}, I would like to enquire about a vehicle booking.`;
+  return createWhatsAppUrl(verified, numberOnly, text);
 }

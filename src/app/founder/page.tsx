@@ -15,7 +15,10 @@ import { businessConfig } from "@/data/business";
 import { founderData } from "@/data/founder";
 import { getVerifiedServices } from "@/data/services";
 import { createPageMetadata } from "@/lib/seo";
-import { buildDirectWhatsAppUrl } from "@/lib/whatsapp";
+import {
+  buildDirectWhatsAppUrl,
+  buildSecondaryDirectWhatsAppUrl,
+} from "@/lib/whatsapp";
 
 export const metadata = createPageMetadata({
   title: `Founder Profile — ${founderData.name}`,
@@ -32,6 +35,9 @@ export const metadata = createPageMetadata({
 export default function FounderPage() {
   const verifiedServices = getVerifiedServices();
   const whatsappUrl = buildDirectWhatsAppUrl(
+    `Hello ${businessConfig.name}, I would like to connect with your travel desk.`
+  );
+  const secondaryWhatsappUrl = buildSecondaryDirectWhatsAppUrl(
     `Hello ${businessConfig.name}, I would like to connect with your travel desk.`
   );
 
@@ -137,6 +143,18 @@ export default function FounderPage() {
                   <span>Call {businessConfig.contact.phone.display}</span>
                 </a>
 
+                {businessConfig.contact.secondaryPhone.verified && (
+                  <a
+                    href={`tel:${businessConfig.contact.secondaryPhone.e164}`}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                  >
+                    <Phone className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
+                    <span>
+                      Call {businessConfig.contact.secondaryPhone.display}
+                    </span>
+                  </a>
+                )}
+
                 {whatsappUrl && (
                   <a
                     href={whatsappUrl}
@@ -145,7 +163,21 @@ export default function FounderPage() {
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>WhatsApp Enquiry</span>
+                    <span>WhatsApp {businessConfig.contact.whatsapp.display}</span>
+                  </a>
+                )}
+
+                {secondaryWhatsappUrl && (
+                  <a
+                    href={secondaryWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      WhatsApp {businessConfig.contact.secondaryWhatsapp.display}
+                    </span>
                   </a>
                 )}
 

@@ -19,9 +19,15 @@ export function getVerificationStatus() {
   const hasPhone =
     businessConfig.contact.phone.verified &&
     Boolean(businessConfig.contact.phone.e164.trim());
+  const hasSecondaryPhone =
+    businessConfig.contact.secondaryPhone.verified &&
+    Boolean(businessConfig.contact.secondaryPhone.e164.trim());
   const hasWhatsapp =
     businessConfig.contact.whatsapp.verified &&
     Boolean(businessConfig.contact.whatsapp.numberOnly.trim());
+  const hasSecondaryWhatsapp =
+    businessConfig.contact.secondaryWhatsapp.verified &&
+    Boolean(businessConfig.contact.secondaryWhatsapp.numberOnly.trim());
   const hasEmail =
     businessConfig.contact.email.verified &&
     Boolean(businessConfig.contact.email.address.trim());
@@ -44,7 +50,9 @@ export function getVerificationStatus() {
 
   return {
     hasPhone,
+    hasSecondaryPhone,
     hasWhatsapp,
+    hasSecondaryWhatsapp,
     hasEmail,
     hasAddress,
     hasHours,

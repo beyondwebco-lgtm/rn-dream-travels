@@ -11,13 +11,20 @@ import {
 } from "lucide-react";
 import { businessConfig } from "@/data/business";
 import { getVerificationStatus } from "@/lib/verification";
-import { buildDirectWhatsAppUrl } from "@/lib/whatsapp";
+import {
+  buildDirectWhatsAppUrl,
+  buildSecondaryDirectWhatsAppUrl,
+} from "@/lib/whatsapp";
 
 export function ContactSection() {
   const status = getVerificationStatus();
   const whatsappUrl = buildDirectWhatsAppUrl();
+  const secondaryWhatsappUrl = buildSecondaryDirectWhatsAppUrl();
   const phoneHref = status.hasPhone
     ? `tel:${businessConfig.contact.phone.e164}`
+    : null;
+  const secondaryPhoneHref = status.hasSecondaryPhone
+    ? `tel:${businessConfig.contact.secondaryPhone.e164}`
     : null;
 
   return (
@@ -103,22 +110,58 @@ export function ContactSection() {
                 </div>
               </div>
 
-              {status.hasPhone && (
+              {(status.hasPhone || status.hasSecondaryPhone) && (
                 <div className="flex items-start gap-3 border-t border-slate-200/80 pt-3">
                   <Phone
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]"
                     aria-hidden="true"
                   />
-                  <div>
+                  <div className="space-y-1.5">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Phone Number
+                      Phone &amp; WhatsApp Numbers
                     </p>
-                    <a
-                      href={`tel:${businessConfig.contact.phone.e164}`}
-                      className="mt-0.5 inline-block text-sm font-bold text-[#081426] hover:text-[#2563EB]"
-                    >
-                      {businessConfig.contact.phone.display}
-                    </a>
+                    {status.hasPhone && (
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <a
+                          href={`tel:${businessConfig.contact.phone.e164}`}
+                          className="text-sm font-bold text-[#081426] hover:text-[#2563EB]"
+                        >
+                          {businessConfig.contact.phone.display}
+                        </a>
+                        {whatsappUrl && (
+                          <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100"
+                          >
+                            <MessageCircle className="h-3 w-3" aria-hidden="true" />
+                            <span>WhatsApp</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                    {secondaryPhoneHref && (
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <a
+                          href={secondaryPhoneHref}
+                          className="text-sm font-bold text-[#081426] hover:text-[#2563EB]"
+                        >
+                          {businessConfig.contact.secondaryPhone.display}
+                        </a>
+                        {secondaryWhatsappUrl && (
+                          <a
+                            href={secondaryWhatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100"
+                          >
+                            <MessageCircle className="h-3 w-3" aria-hidden="true" />
+                            <span>WhatsApp</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

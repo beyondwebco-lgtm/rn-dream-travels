@@ -216,6 +216,21 @@ export function Footer() {
                 </p>
               )}
 
+              {status.hasSecondaryPhone && (
+                <p className="flex items-center gap-2">
+                  <Phone
+                    className="h-4 w-4 shrink-0 text-[#D4AF37]"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={`tel:${businessConfig.contact.secondaryPhone.e164}`}
+                    className="font-semibold text-white hover:text-[#D4AF37]"
+                  >
+                    {businessConfig.contact.secondaryPhone.display}
+                  </a>
+                </p>
+              )}
+
               {status.hasAddress && (
                 <p className="flex items-start gap-2">
                   <MapPin
